@@ -102,25 +102,21 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of(
-                        "http://localhost:3000",
-                        "https://gym-management-ochre-zeta.vercel.app"
-                )
-        );
+        // Allow requests from all origins
+        configuration.setAllowedOriginPatterns(List.of("*"));
 
+        // Allow all required HTTP methods
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
         );
 
-        configuration.setAllowedHeaders(
-                List.of("*")
-        );
+        // Allow all request headers
+        configuration.setAllowedHeaders(List.of("*"));
 
-        configuration.setExposedHeaders(
-                List.of("Authorization")
-        );
+        // Allow Authorization header in responses
+        configuration.setExposedHeaders(List.of("Authorization"));
 
+        // Allow credentials
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
